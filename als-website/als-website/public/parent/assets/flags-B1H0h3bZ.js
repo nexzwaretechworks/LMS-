@@ -1,0 +1,1 @@
+const e={parentPayments:!1,payer:"school",parentMessaging:!1,teacherParentNotes:!0,twoStep:"optional",leaderboard:"own-band",lateJoinMinutes:5,maxGuardiansPerChild:1/0},n={length:6,expirySeconds:600,resendSeconds:60,maxLinkAttempts:5,linkLockMinutes:30,maxLoginFailures:5,loginLockMinutes:15,demoLinkCode:"246810"};export{e as f,n as o};

@@ -1,0 +1,1 @@
+import{j as r,ar as n,E as o,U as i}from"./index-GnmgKg2O.js";function x({q:e,children:a,skeleton:s}){var t;return((t=e.error)==null?void 0:t.status)===403?r.jsx(n,{inShell:!0}):e.error?r.jsx(o,{error:e.error,onRetry:e.retry}):e.data===void 0?r.jsx(r.Fragment,{children:s??r.jsx(i,{})}):r.jsx(r.Fragment,{children:a(e.data)})}export{x as Q};

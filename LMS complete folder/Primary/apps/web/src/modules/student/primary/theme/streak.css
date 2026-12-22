@@ -1,0 +1,267 @@
+/* ==========================================================================
+   MY STREAK (home, right column): compact row — animated flame on the left, Mon–Sun on the right.
+   Motion is transform/opacity keyframes only. The reduced-motion rules in extras.css stop it.
+   ========================================================================== */
+
+.theme-primary .widget-streak {
+  min-height: 0;
+  gap: 8px;
+  padding-block: 12px 14px;
+  container-type: inline-size;
+}
+
+.theme-primary .als-streak-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------- flame ---------- */
+.theme-primary .als-flame {
+  position: relative;
+  flex: none;
+  width: 60px;
+  height: 66px;
+}
+
+.theme-primary .als-flame-glow {
+  position: absolute;
+  inset: 2px -4px -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 64%, rgba(251, 191, 36, 0.55) 0%, rgba(249, 115, 22, 0.22) 45%, rgba(249, 115, 22, 0) 70%);
+  animation: alsFlameGlow 2.6s ease-in-out infinite;
+}
+
+.theme-primary .als-flame-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  animation: alsFlameBreathe 3.2s ease-in-out infinite;
+}
+
+.theme-primary .als-flame-svg path,
+.theme-primary .als-flame-svg ellipse {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.theme-primary .als-flame-outer { animation: alsFlickerOuter 1.8s ease-in-out infinite; }
+.theme-primary .als-flame-mid { animation: alsFlickerMid 1.3s ease-in-out infinite; }
+.theme-primary .als-flame-core { transform-origin: 50% 60%; animation: alsFlameCore 2.2s ease-in-out infinite; }
+.theme-primary .als-flame-tongue.is-left { transform-origin: 100% 100%; animation: alsTongue 1.7s ease-in-out infinite; }
+.theme-primary .als-flame-tongue.is-right { transform-origin: 0% 100%; animation: alsTongue 2.1s ease-in-out 0.6s infinite; }
+
+/* embers: three sparks drifting up from the tip */
+.theme-primary .als-flame-embers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.theme-primary .als-flame-embers i {
+  position: absolute;
+  top: 26%;
+  left: 46%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fde047;
+  box-shadow: 0 0 4px 1px rgba(251, 146, 60, 0.8);
+  opacity: 0;
+  animation: alsEmber 2.4s ease-out infinite;
+}
+
+.theme-primary .als-flame-embers i:nth-child(1) { left: 34%; --dx: -6px; animation-delay: 0s; }
+.theme-primary .als-flame-embers i:nth-child(2) { left: 60%; --dx: 7px; animation-delay: 0.8s; animation-duration: 2.8s; }
+.theme-primary .als-flame-embers i:nth-child(3) { left: 48%; --dx: 2px; width: 2px; height: 2px; animation-delay: 1.6s; animation-duration: 2.2s; }
+
+/* count: stays still on the bright core */
+.theme-primary .als-flame-count {
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #7c2d12;
+  font-family: var(--font-display);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.theme-primary .als-flame-count b {
+  font-size: 1.2rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.theme-primary .als-flame-count.is-2digit b { font-size: 1.05rem; }
+.theme-primary .als-flame-count.is-3digit b { font-size: 0.85rem; }
+
+.theme-primary .als-flame-count small {
+  font-size: 0.58rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+/* count went up while the page was open */
+.theme-primary .als-flame.is-bumped .als-flame-svg { animation: alsFlameBump 0.9s ease-out; }
+.theme-primary .als-flame.is-bumped .als-flame-count b { animation: alsCountPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* no streak: unlit flame */
+.theme-primary .als-flame.is-out .als-flame-svg {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.theme-primary .als-flame.is-out .als-flame-svg,
+.theme-primary .als-flame.is-out .als-flame-svg * { animation: none; }
+.theme-primary .als-flame.is-out .als-flame-glow,
+.theme-primary .als-flame.is-out .als-flame-embers { display: none; }
+.theme-primary .als-flame.is-out .als-flame-count { color: #475569; }
+
+/* ---------- week ---------- */
+.theme-primary .als-streak-week {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 8px 6px;
+  list-style: none;
+  background: #f8fafc;
+  border: 1.5px solid #edf2f7;
+  border-radius: 16px;
+}
+
+.theme-primary .als-streak-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.theme-primary .als-streak-dot {
+  --dot: clamp(20px, 7.2cqi, 28px);
+  position: relative;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.theme-primary .als-streak-dot svg {
+  width: 58%;
+  height: 58%;
+}
+
+.theme-primary .als-streak-dot.is-done {
+  background: linear-gradient(135deg, #4ade80, #16a34a);
+  box-shadow: 0 2px 5px rgba(22, 163, 74, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+.theme-primary .als-streak-dot.is-todo {
+  background: #e2e8f0;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.1);
+}
+
+/* a day just completed: pop, ring burst, tick draws in */
+.theme-primary .als-streak-dot.is-new { animation: alsDotPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.theme-primary .als-streak-dot.is-new::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #4ade80;
+  opacity: 0;
+  animation: alsDotRing 0.8s ease-out 0.1s;
+}
+.theme-primary .als-streak-dot.is-new path {
+  stroke-dasharray: 1;
+  animation: alsTickDraw 0.4s ease-out 0.2s both;
+}
+
+.theme-primary .als-streak-label {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #1e144a;
+  white-space: nowrap;
+}
+
+/* ---------- keyframes (0% and 100% are the resting state) ---------- */
+@keyframes alsFlameBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+@keyframes alsFlameGlow {
+  0%, 100% { opacity: 0.75; transform: scale(0.94); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes alsFlickerOuter {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  22% { transform: scale(0.97, 1.05) skewX(-2deg); }
+  48% { transform: scale(1.02, 0.97) skewX(1.5deg); }
+  74% { transform: scale(0.98, 1.04) skewX(2.5deg); }
+}
+
+@keyframes alsFlickerMid {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  30% { transform: scale(1.03, 0.95) skewX(2.5deg); }
+  60% { transform: scale(0.96, 1.07) skewX(-2deg); }
+}
+
+@keyframes alsFlameCore {
+  0%, 100% { transform: scale(1, 1); opacity: 1; }
+  50% { transform: scale(1.04, 0.96); opacity: 0.92; }
+}
+
+@keyframes alsTongue {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  35% { transform: scale(0.75, 0.85) rotate(-4deg); opacity: 0.75; }
+  70% { transform: scale(1.08, 1.12) rotate(3deg); opacity: 1; }
+}
+
+@keyframes alsEmber {
+  0% { transform: translate(0, 0) scale(1); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(var(--dx, 0px), -30px) scale(0.3); opacity: 0; }
+}
+
+@keyframes alsFlameBump {
+  0%, 100% { transform: scale(1); }
+  35% { transform: scale(1.18, 1.22); }
+  65% { transform: scale(0.97); }
+}
+
+@keyframes alsCountPop {
+  0% { transform: scale(0.6); }
+  100% { transform: scale(1); }
+}
+
+@keyframes alsDotPop {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+@keyframes alsDotRing {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+@keyframes alsTickDraw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}

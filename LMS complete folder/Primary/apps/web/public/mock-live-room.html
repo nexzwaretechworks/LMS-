@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Live class (mock provider room)</title>
+    <style>
+      body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #0f172a; color: #e2e8f0; display: grid; place-items: center; min-height: 100vh; }
+      main { max-width: 560px; padding: 32px; border-radius: 20px; background: #1e293b; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); }
+      h1 { margin: 0 0 8px; font-size: 1.5rem; }
+      .tag { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #dc2626; color: #fff; font-weight: 700; font-size: 0.85rem; }
+      ul { padding-left: 1.2em; }
+      code { background: #334155; padding: 1px 6px; border-radius: 6px; }
+      button { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 12px; border: 0; background: #22c55e; color: #052e16; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><span class="tag">● LIVE</span></p>
+      <h1>Mock live classroom</h1>
+      <p>
+        In production this tab is the approved video provider's room. ALS only asks the join API for a short-lived link and opens it here.
+        Session: <code id="session">—</code>
+      </p>
+      <p>The provider link applies these settings for students:</p>
+      <ul>
+        <li>Camera <strong>off</strong> when you join.</li>
+        <li>Microphone <strong>muted</strong> when you join.</li>
+        <li>No screen sharing for students.</li>
+        <li>Questions go to the teacher-moderated Q&amp;A, not an open chat.</li>
+      </ul>
+      <button type="button" onclick="window.close()">Leave class</button>
+    </main>
+    <script>
+      // Text only: the session id from the link is shown with textContent, never as HTML.
+      document.getElementById('session').textContent = new URLSearchParams(location.search).get('session') || '—';
+    </script>
+  </body>
+</html>

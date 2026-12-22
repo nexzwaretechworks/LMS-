@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Athena Learning Solutions — One connected learning universe</title>
+  <meta name="description" content="Athena Learning Solutions (ALS) connects students from Class 1 to Class 12, their teachers and their parents on one learning platform." />
+  <meta name="theme-color" content="#17324D" />
+  <link rel="icon" type="image/png" href="/brand/favicon.png" />
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+  <link rel="preload" as="image" href="/brand/als-logo.webp" type="image/webp" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- 3D universe: canvas is filled lazily; the poster is the fallback when WebGL is unavailable -->
+  <div class="stage" aria-hidden="true">
+    <div class="poster">
+      <div class="poster-globe"></div>
+      <div class="poster-ring r1"></div><div class="poster-ring r2"></div>
+      <div class="poster-stars"></div>
+    </div>
+    <canvas id="universe"></canvas>
+    <div class="stage-shade"></div>
+  </div>
+  <canvas class="flyer-trail" id="flyer-trail" aria-hidden="true"></canvas>
+  <div class="flyer" id="flyer" aria-hidden="true">
+    <div class="flyer-bank"><canvas class="flyer-canvas" width="440" height="440"></canvas></div>
+  </div>
+  <div class="scene-tip" id="scene-tip" role="presentation" hidden></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#hero" aria-label="Athena Learning Solutions, home">
+      <picture><source srcset="/brand/als-logo.webp" type="image/webp" /><img src="/brand/als-logo.png" alt="ALS logo" width="44" height="43" /></picture>
+      <span class="brand-text"><strong>Athena</strong> Learning Solutions</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#student">Portals</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="login-menu" id="login-menu"></div>
+      <button class="nav-burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"></button>
+    </div>
+  </header>
+
+  <nav class="rail" id="rail" aria-label="Sections"></nav>
+
+  <main id="main">
+    <!-- 1. Hero -->
+    <section class="sec sec-hero" id="hero" data-scene="hero" data-side="left" aria-labelledby="hero-title">
+      <div class="panel panel-hero">
+        <p class="eyebrow"><span class="dot"></span>Athena Learning Solutions</p>
+        <h1 id="hero-title" class="reveal hero-title"><span class="hero-main">Every Student Has a Superpower.</span> <span class="hero-unlock">Learning <span class="nowrap">Unlocks It.</span></span></h1>
+        <p class="lead reveal">From a Class 1 child's first lesson to Class 12 exam preparation, ALS connects students, teachers and parents on one platform.</p>
+        <div class="cta-row reveal">
+          <a class="btn btn-primary" href="#ecosystem">Explore the universe <span class="btn-ico" data-icon="arrow"></span></a>
+          <button class="btn btn-ghost" type="button" data-open-login>Login to your portal</button>
+        </div>
+        <ul class="hero-stats reveal" aria-label="ALS at a glance">
+          <li><strong>1–12</strong><span>Classes covered</span></li>
+          <li><strong>3</strong><span>Connected portals</span></li>
+          <li><strong>1</strong><span>Student Login</span></li>
+        </ul>
+      </div>
+      <a class="scroll-cue" href="#about"><span></span>Scroll to explore</a>
+    </section>
+
+    <!-- 2. About -->
+    <section class="sec sec-about" id="about" data-scene="about" data-side="right" aria-labelledby="about-title">
+      <div class="panel panel-glass">
+        <p class="eyebrow">About ALS</p>
+        <h2 id="about-title" class="reveal">Built around how schools really work.</h2>
+        <p class="reveal">Athena Learning Solutions brings the whole school into one connected system. Each person gets a portal designed for their role. Young learners explore a playful learning world. Older students prepare for board and entrance exams. Teachers plan, teach and assess. Parents follow their child's progress. The people who run schools and curriculum keep everything organised.</p>
+        <div class="about-grid reveal">
+          <div class="about-card"><span data-icon="layers"></span><h3>Curriculum first</h3><p>Content is organised by board, class, subject and chapter, then targeted to the right class, section and stream.</p></div>
+          <div class="about-card"><span data-icon="shield"></span><h3>Right access for each role</h3><p>Students, teachers and parents each see only what their role needs.</p></div>
+          <div class="about-card"><span data-icon="ai"></span><h3>Help at every step</h3><p>AI study buddies, live classes and progress tracking support learning beyond the classroom.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Ecosystem -->
+    <section class="sec sec-eco" id="ecosystem" data-scene="ecosystem" data-side="center" aria-labelledby="eco-title">
+      <div class="panel panel-wide">
+        <p class="eyebrow">Our Education Ecosystem</p>
+        <h2 id="eco-title" class="reveal">Three portals. One connected network.</h2>
+        <p class="lead reveal">Every gateway around the globe is a part of ALS, linked so that content, classes and progress flow to the right people.</p>
+        <div class="eco-groups">
+          <div class="eco-group reveal"><h3>Learners</h3>
+            <a class="eco-tile" href="#student" style="--a:#F59A23"><b>Student Portal</b><span>One login for Classes 1–12</span></a>
+          </div>
+          <div class="eco-group reveal"><h3>Educators</h3>
+            <a class="eco-tile" href="#teacher" style="--a:#1265B5"><b>Teacher Portal</b><span>Teach, assign, assess</span></a>
+          </div>
+          <div class="eco-group reveal"><h3>Families</h3>
+            <a class="eco-tile" href="#parent" style="--a:#FFB27A"><b>Parent Connect</b><span>Follow your child's learning</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Student Portal (one gateway, one login) -->
+    <section class="sec sec-portal sec-gate sec-student" id="student" data-scene="student" data-side="left" style="--accent:#F59A23" aria-labelledby="student-title">
+      <article class="panel panel-portal">
+        <p class="eyebrow"><span class="badge">Classes 1–12</span> Learners</p>
+        <h2 id="student-title" class="reveal">Student Portal</h2>
+        <p class="reveal">One Student Login for every student. After signing in, ALS opens the right learning space for the class on the student's account, so no one has to choose a school level.</p>
+        <div class="levels reveal" aria-label="Learning levels inside the Student Portal">
+          <p class="levels-title">Learning levels inside the Student Portal</p>
+          <ul class="levels-list">
+            <li style="--a:#F59A23"><b>Primary</b><span>Classes 1–5</span><em>A playful learning journey with stars, badges and friendly live classes</em></li>
+            <li style="--a:#5AB0FF"><b>Middle</b><span>Classes 6–8</span><em>Chapter-by-chapter lessons, quick quizzes and challenges</em></li>
+            <li style="--a:#1265B5"><b>High School</b><span>Classes 9–10</span><em>Exam readiness, Ask Lumi AI help and verifiable certificates</em></li>
+            <li style="--a:#FFC266"><b>Higher Secondary</b><span>Classes 11–12</span><em>Stream subjects, entrance exam preparation and career guidance</em></li>
+          </ul>
+        </div>
+        <div class="cta-row reveal"><a class="btn btn-primary" data-login-role="student">Student Login</a><span class="status" data-role-status="student"></span></div>
+      </article>
+    </section>
+
+    <!-- 5. Teacher -->
+    <section class="sec sec-portal sec-gate" id="teacher" data-scene="teacher" data-side="left" style="--accent:#1265B5" aria-labelledby="teacher-title">
+      <article class="panel panel-portal">
+        <p class="eyebrow"><span class="badge">Gateway</span> Educators</p>
+        <h2 id="teacher-title" class="reveal">Teacher Portal</h2>
+        <p class="reveal">Everything a teacher needs for the school day: today's schedule, classes, materials and marking.</p>
+        <ul class="ticks reveal">
+          <li>Classes, students and individual progress</li>
+          <li>Course builder, library uploads and question bank</li>
+          <li>Assignments, quizzes and exams, with marking</li>
+          <li>Live classes, messages, reports and peer approvals</li>
+        </ul>
+        <div class="cta-row reveal"><a class="btn btn-primary" data-login-role="teacher">Teacher Login</a><span class="status" data-role-status="teacher"></span></div>
+      </article>
+    </section>
+
+    <!-- 6. Parent -->
+    <section class="sec sec-portal sec-gate" id="parent" data-scene="parent" data-side="right" style="--accent:#FFB27A" aria-labelledby="parent-title">
+      <article class="panel panel-portal">
+        <p class="eyebrow"><span class="badge">Gateway</span> Families</p>
+        <h2 id="parent-title" class="reveal">Parent Connect</h2>
+        <p class="reveal">Parents create an account, verify their email and mobile, and link each child with the School ID and Student ID. They can then follow that child's learning.</p>
+        <ul class="ticks reveal">
+          <li>Secure child linking, by guardian code or school approval</li>
+          <li>Progress, achievements and certificates, all read-only</li>
+          <li>More than one child, even at different schools</li>
+          <li>Privacy and consent settings in one place</li>
+        </ul>
+        <div class="cta-row reveal"><a class="btn btn-primary" data-login-role="parent">Parent Login</a><span class="status" data-role-status="parent"></span></div>
+      </article>
+    </section>
+
+    <!-- 10. Features -->
+    <section class="sec sec-features" id="features" data-scene="features" data-side="center" aria-labelledby="feat-title">
+      <div class="panel panel-wide">
+        <p class="eyebrow">Platform Features</p>
+        <h2 id="feat-title" class="reveal">Everything learning needs, all connected.</h2>
+        <div class="bento">
+          <div class="bento-card b-lg"><span data-icon="ai"></span><h3>AI study help</h3><p>Study buddies at every level, and Ask Lumi in High School, explain topics, summarise lessons and suggest practice.</p></div>
+          <div class="bento-card"><span data-icon="live"></span><h3>Live classes</h3><p>Upcoming sessions, live rooms and recordings.</p></div>
+          <div class="bento-card"><span data-icon="quiz"></span><h3>Quizzes and exams</h3><p>Practice, timed tests and marking, all backed by a shared question bank.</p></div>
+          <div class="bento-card"><span data-icon="chart"></span><h3>Progress analytics</h3><p>Subject progress for students, class insight for teachers and a clear view for parents.</p></div>
+          <div class="bento-card"><span data-icon="trophy"></span><h3>Gamification</h3><p>XP, badges, levels, streaks and competitions.</p></div>
+          <div class="bento-card b-wide"><span data-icon="layers"></span><h3>Curriculum-aligned content</h3><p>Courses, lessons, games and SCORM packages are reviewed, published and delivered only to the right class.</p></div>
+          <div class="bento-card"><span data-icon="certificate"></span><h3>Verifiable certificates</h3><p>Certificates carry a QR code so anyone can check them.</p></div>
+          <div class="bento-card"><span data-icon="link"></span><h3>Family linking</h3><p>Parents link to their children securely.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. How it works -->
+    <section class="sec sec-how" id="how" data-scene="how" data-side="right" aria-labelledby="how-title">
+      <div class="panel panel-glass">
+        <p class="eyebrow">How ALS Works</p>
+        <h2 id="how-title" class="reveal">From curriculum to classroom to home.</h2>
+        <ol class="steps">
+          <li class="reveal"><span class="step-n">1</span><div><h3>Your school joins ALS</h3><p>Each class gets learning that follows its curriculum, from Class 1 to Class 12.</p></div></li>
+          <li class="reveal"><span class="step-n">2</span><div><h3>Quality lessons, ready to use</h3><p>Lessons, games and quizzes are checked for quality before students see them.</p></div></li>
+          <li class="reveal"><span class="step-n">3</span><div><h3>The right class, the right content</h3><p>Every student and teacher sees the materials meant for their own class, section and stream.</p></div></li>
+          <li class="reveal"><span class="step-n">4</span><div><h3>Teach and assess</h3><p>Teachers run classes, set assignments and exams, and follow each student's progress.</p></div></li>
+          <li class="reveal"><span class="step-n">5</span><div><h3>Learn at the right level</h3><p>Students sign in once through the Student Portal and go straight to the learning space for their class.</p></div></li>
+          <li class="reveal"><span class="step-n">6</span><div><h3>Stay connected at home</h3><p>Parents follow progress, achievements and certificates.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 12. Contact + footer -->
+    <section class="sec sec-contact" id="contact" data-scene="contact" data-side="left" aria-labelledby="contact-title">
+      <div class="panel panel-glass">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title" class="reveal">Bring ALS to your school.</h2>
+        <p class="reveal">If your school would like to join Athena Learning Solutions, or if you need help with an existing account, contact the ALS team.</p>
+        <div class="contact-list reveal" id="contact-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <picture><source srcset="/brand/als-logo.webp" type="image/webp" /><img src="/brand/als-logo.png" alt="ALS logo" width="64" height="63" loading="lazy" /></picture>
+        <p><strong>Athena Learning Solutions</strong><br />One connected learning universe for Classes 1–12.</p>
+      </div>
+      <nav aria-label="Footer: sections"><h3>Explore</h3>
+        <a href="#about">About</a><a href="#ecosystem">Ecosystem</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#contact">Contact</a>
+      </nav>
+      <nav aria-label="Footer: portals overview"><h3>Portals</h3>
+        <a href="#student">Student Portal</a><a href="#teacher">Teacher Portal</a><a href="#parent">Parent Connect</a>
+      </nav>
+      <nav aria-label="Footer: portals" id="footer-logins"><h3>Portal logins</h3></nav>
+    </div>
+    <p class="footer-legal">© <span id="year">2026</span> Athena Learning Solutions. All rights reserved.</p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

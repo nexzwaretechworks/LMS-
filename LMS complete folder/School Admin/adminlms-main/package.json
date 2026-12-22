@@ -1,0 +1,25 @@
+{
+  "name": "learning-universe-admin",
+  "private": true,
+  "description": "Learning Universe LMS Admin Portal (static site; TypeScript sources in src/ compiled by tsc into js/ and scorm-sw.js)",
+  "scripts": {
+    "build": "node scripts/sync-access.mjs && tsc -p tsconfig.json && tsc -p tsconfig.sw.json",
+    "build:watch": "tsc -p tsconfig.json --watch",
+    "typecheck": "node scripts/sync-access.mjs --check && tsc -p tsconfig.json --noEmit && tsc -p tsconfig.sw.json --noEmit",
+    "sync:access": "node scripts/sync-access.mjs",
+    "clean": "node scripts/clean.mjs",
+    "prestart": "npm run build",
+    "start": "node scripts/serve.mjs --open",
+    "serve": "node scripts/serve.mjs",
+    "prelint": "npm run build",
+    "lint": "node scripts/check-syntax.mjs",
+    "pretest": "npm run build",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "pretest:e2e": "npm run build",
+    "test:e2e": "node --test --test-concurrency=1 \"tests/e2e/*.e2e.mjs\"",
+    "qa:packages": "node tests/fixtures/packages.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

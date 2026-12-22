@@ -1,0 +1,9 @@
+node_modules
+dist
+*.tsbuildinfo
+test-results
+playwright-report
+tests/visual/actual
+.vite
+coverage
+dist-live

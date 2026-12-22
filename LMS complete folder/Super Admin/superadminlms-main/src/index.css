@@ -1,0 +1,101 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/lexend';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: 16 59 115;
+  --navy-deep: 10 42 107;
+  --navy-start: 16 59 147;
+  --primary: 22 80 216;
+  --primary-hover: 18 67 184;
+  --ink: 13 27 62;
+  --muted: 83 98 127;
+  --bg: 244 247 251;
+  --line: 225 231 242;
+  --control: 201 212 234;
+  --track: 236 240 248;
+  --subtle: 247 249 253;
+  --surface: 255 255 255;
+  --success: 15 123 79;
+  --success-soft: 229 246 238;
+  --warning: 138 83 0;
+  --warning-soft: 255 243 220;
+  --error: 192 38 45;
+  --error-soft: 253 236 236;
+  --info: 22 80 216;
+  --info-soft: 233 240 255;
+  --accent: 243 156 18;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-sm leading-normal text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-semibold text-ink;
+  }
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-primary/60;
+  }
+  .on-navy :focus-visible {
+    @apply outline-white/90;
+  }
+  ::placeholder {
+    color: rgb(var(--muted)) !important;
+    opacity: 1 !important;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-line bg-surface;
+  }
+  .field {
+    @apply h-10 w-full rounded-control border border-control bg-surface px-3 text-sm text-ink transition-colors duration-hover hover:border-primary/50 focus-visible:border-primary focus-visible:outline-offset-0 disabled:cursor-not-allowed disabled:bg-subtle disabled:text-muted aria-[invalid=true]:border-error;
+  }
+  .id {
+    @apply whitespace-nowrap font-mono text-[13px] tabular-nums;
+  }
+}
+
+/* 44 px targets on touch screens */
+@media (pointer: coarse) {
+  .field,
+  .touch {
+    min-height: 44px;
+  }
+  .touch-sq {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Login page: the mascot floats gently (stopped by the reduced-motion rule below). */
+@keyframes als-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

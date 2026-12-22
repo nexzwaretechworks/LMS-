@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Secrets and local environment files (templates are kept)
+.env
+.env.*
+!.env.example
+
+# Logs, caches, OS files
+*.log
+.vite/
+.DS_Store
+Thumbs.db

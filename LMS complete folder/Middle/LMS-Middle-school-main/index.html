@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALS Middle School LMS | Athena Learning Solutions – Classes 6 – 8</title>
+  <meta name="description" content="ALS Middle School student learning portal for Classes 6, 7 and 8 (Phase 1 frontend demonstration).">
+  <meta name="theme-color" content="#17324D">
+
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Core LMS Stylesheets -->
+  <link rel="stylesheet" href="css/main.css?v=20261212d">
+  <link rel="stylesheet" href="css/components.css?v=20261212d">
+  <link rel="stylesheet" href="css/animations.css?v=20261212d">
+  <link rel="stylesheet" href="css/theme.css?v=20261212d">
+  <link rel="stylesheet" href="css/dark.css?v=20261212d">
+  <link rel="stylesheet" href="css/als-brand.css?v=20261212d">
+
+  <!-- Apply saved Light/Dark/System theme before first paint (no white flash) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("lu-theme") || "light";
+        var dark = t === "dark" || (t === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("lu-dark");
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/als-favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/brand/als-favicon-180.png">
+</head>
+
+<body>
+
+  <!-- ALS loading screen (removed once the app has rendered) -->
+  <div id="als-splash" aria-hidden="true">
+    <div class="als-splash-inner">
+      <span class="als-logo-3d" style="--als-logo-h:120px"><img src="assets/brand/als-logo.png" alt="ALS – Athena Learning Solutions"><img class="als-logo-light" src="assets/brand/als-logo.png" alt=""></span>
+      <div class="als-splash-name">Athena Learning Solutions</div>
+      <div class="als-splash-sub">Middle School • Classes 6–8</div>
+      <div class="als-splash-bar"><span></span></div>
+    </div>
+  </div>
+  <noscript><p style="padding:24px;font-family:sans-serif">ALS Middle School LMS needs JavaScript to run.</p></noscript>
+
+  <!-- Main LMS Shell: Sidebar + Header + Dynamic Screen Stage -->
+  <div id="lms-shell-root"></div>
+
+  <!-- Application Bundle compiled from TypeScript (src/ -> dist/bundle.js via `npm run build`).
+       A single classic script, so it loads on both file:/// and http:// without CORS errors. -->
+  <script src="dist/bundle.js?v=20261219ts"></script>
+
+</body>
+
+</html>

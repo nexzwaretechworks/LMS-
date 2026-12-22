@@ -1,0 +1,870 @@
+{
+ "assets/illustrations/background-scenery.png": [
+  1440,
+  2791
+ ],
+ "assets/icons/logo.png": [
+  50,
+  46
+ ],
+ "assets/icons/nav_home_3d.png": [
+  40,
+  40
+ ],
+ "assets/icons/nav_learning_3d.png": [
+  40,
+  40
+ ],
+ "assets/icons/nav_quizzes_3d.png": [
+  40,
+  41
+ ],
+ "assets/icons/nav_assignments_3d.png": [
+  40,
+  41
+ ],
+ "assets/icons/nav_live_classes_3d.png": [
+  40,
+  41
+ ],
+ "assets/icons/nav_progress_3d.png": [
+  40,
+  40
+ ],
+ "assets/icons/nav_achievements_3d.png": [
+  40,
+  41
+ ],
+ "assets/icons/nav_ai_buddy_3d.png": [
+  40,
+  40
+ ],
+ "assets/characters/fox_pencil_mascot.png": [
+  260,
+  351
+ ],
+ "assets/illustrations/treehouse_exact.png": [
+  159,
+  161
+ ],
+ "assets/illustrations/sign_my_learning_world.png": [
+  90,
+  91
+ ],
+ "assets/characters/fox_waving.png": [
+  260,
+  260
+ ],
+ "assets/icons/stat_star_3d.png": [
+  44,
+  44
+ ],
+ "assets/icons/stat_flame_3d.png": [
+  84,
+  84
+ ],
+ "assets/icons/stat_crown_3d.png": [
+  34,
+  34
+ ],
+ "assets/icons/stat_chart_3d.png": [
+  92,
+  85
+ ],
+ "assets/illustrations/parchment_scroll.png": [
+  1168,
+  325
+ ],
+ "assets/icons/target_dart.png": [
+  46,
+  46
+ ],
+ "assets/illustrations/progress_bar.png": [
+  166,
+  27
+ ],
+ "assets/illustrations/dotted_path.png": [
+  970,
+  48
+ ],
+ "assets/illustrations/island_theory.png": [
+  170,
+  170
+ ],
+ "assets/illustrations/island_video.png": [
+  170,
+  170
+ ],
+ "assets/illustrations/island_game.png": [
+  170,
+  170
+ ],
+ "assets/illustrations/island_challenge.png": [
+  170,
+  170
+ ],
+ "assets/illustrations/island_treasure.png": [
+  170,
+  170
+ ],
+ "assets/icons/explore_subjects_book.png": [
+  100,
+  85
+ ],
+ "assets/subjects/maths.png": [
+  85,
+  84
+ ],
+ "assets/subjects/english.png": [
+  120,
+  84
+ ],
+ "assets/subjects/evs.png": [
+  106,
+  84
+ ],
+ "assets/subjects/science.png": [
+  84,
+  84
+ ],
+ "assets/subjects/tamil.png": [
+  90,
+  84
+ ],
+ "assets/subjects/art_and_craft.png": [
+  120,
+  84
+ ],
+ "assets/icons/icon_live_clock.png": [
+  24,
+  24
+ ],
+ "assets/characters/teacher_card.png": [
+  78,
+  78
+ ],
+ "assets/icons/icon_asg_clipboard.png": [
+  24,
+  24
+ ],
+ "assets/icons/icon_asg_maths.png": [
+  28,
+  28
+ ],
+ "assets/achievements/icons/cat_special.png": [
+  76,
+  76
+ ],
+ "assets/illustrations/leaderboard_podium_exact.png": [
+  250,
+  96
+ ],
+ "assets/characters/aarav_avatar.png": [
+  44,
+  44
+ ],
+ "assets/icons/streak_flame_5days.png": [
+  101,
+  124
+ ],
+ "assets/icons/ach_trophy.png": [
+  104,
+  82
+ ],
+ "assets/icons/card_quick_learner.png": [
+  95,
+  95
+ ],
+ "assets/icons/card_maths_star.png": [
+  95,
+  95
+ ],
+ "assets/icons/card_quiz_champ.png": [
+  95,
+  95
+ ],
+ "assets/signs/my_learning_sign.png": [
+  440,
+  112
+ ],
+ "assets/mylearning syllabus/rope_vertical.png": [
+  29,
+  451
+ ],
+ "assets/mylearning syllabus/wooden_plank_with_ropes.png": [
+  861,
+  78
+ ],
+ "assets/mylearning syllabus/play_btn_green.png": [
+  45,
+  45
+ ],
+ "assets/mylearning syllabus/play_btn_orange.png": [
+  45,
+  45
+ ],
+ "assets/mylearning syllabus/play_btn_grey.png": [
+  45,
+  45
+ ],
+ "assets/mylearning syllabus/padlock_gold.png": [
+  19,
+  19
+ ],
+ "assets/illustrations/island_theory_active.png": [
+  199,
+  180
+ ],
+ "assets/illustrations/island_video_active.png": [
+  199,
+  180
+ ],
+ "assets/learning_plan/badge_lock_clean.png": [
+  42,
+  45
+ ],
+ "assets/illustrations/island_game_active.png": [
+  199,
+  180
+ ],
+ "assets/illustrations/island_challenge_active.png": [
+  199,
+  180
+ ],
+ "assets/illustrations/island_treasure_done.png": [
+  209,
+  190
+ ],
+ "assets/illustrations/island_theory_done.png": [
+  199,
+  181
+ ],
+ "assets/illustrations/island_video_done.png": [
+  199,
+  180
+ ],
+ "assets/illustrations/island_game_done.png": [
+  199,
+  180
+ ],
+ "assets/illustrations/island_challenge_done.png": [
+  199,
+  180
+ ],
+ "assets/illustrations/apple_group_2.png": [
+  129,
+  84
+ ],
+ "assets/illustrations/apple_group_1.png": [
+  73,
+  84
+ ],
+ "assets/illustrations/apple_group_3.png": [
+  157,
+  68
+ ],
+ "assets/characters/fox_teacher_pointer.png": [
+  290,
+  318
+ ],
+ "assets/characters/fox_celebrating.png": [
+  290,
+  376
+ ],
+ "assets/signs/quiz_sign.png": [
+  339,
+  112
+ ],
+ "assets/icons/quiz_mode_practice.png": [
+  114,
+  78
+ ],
+ "assets/icons/quiz_mode_chapter.png": [
+  119,
+  78
+ ],
+ "assets/icons/quiz_mode_weekly.png": [
+  80,
+  78
+ ],
+ "assets/icons/quiz_mode_results.png": [
+  74,
+  78
+ ],
+ "assets/icons/quiz_subject_maths.png": [
+  149,
+  156
+ ],
+ "assets/icons/quiz_subject_english.png": [
+  170,
+  159
+ ],
+ "assets/icons/quiz_subject_evs.png": [
+  149,
+  168
+ ],
+ "assets/icons/quiz_subject_science.png": [
+  141,
+  166
+ ],
+ "assets/icons/quiz_subject_tamil.png": [
+  146,
+  149
+ ],
+ "assets/icons/quiz_subject_art.png": [
+  160,
+  158
+ ],
+ "assets/icons/ach_lock.png": [
+  28,
+  28
+ ],
+ "assets/characters/fox_winking_thumbs_up.png": [
+  240,
+  324
+ ],
+ "assets/characters/fox_thumbs_up.png": [
+  260,
+  312
+ ],
+ "assets/icons/quiz_clipboard_3d.png": [
+  96,
+  118
+ ],
+ "assets/icons/ach_star.png": [
+  32,
+  32
+ ],
+ "assets/icons/ach_clock.png": [
+  32,
+  32
+ ],
+ "assets/icons/ach_green_check.png": [
+  60,
+  61
+ ],
+ "assets/quiz/banner_correct.png": [
+  239,
+  75
+ ],
+ "assets/quiz/banner_oops.png": [
+  207,
+  53
+ ],
+ "assets/quiz/ribbon_quiz_completed.png": [
+  264,
+  78
+ ],
+ "assets/characters/fox_with_trophy.png": [
+  260,
+  260
+ ],
+ "assets/illustrations/results_wooden_sign.png": [
+  303,
+  100
+ ],
+ "assets/signs/assignments_sign.png": [
+  349,
+  112
+ ],
+ "assets/icons/asg_mode_new.png": [
+  68,
+  84
+ ],
+ "assets/icons/asg_mode_inprogress.png": [
+  75,
+  84
+ ],
+ "assets/icons/asg_mode_completed.png": [
+  67,
+  84
+ ],
+ "assets/icons/ach_clipboard_purple.png": [
+  71,
+  84
+ ],
+ "assets/icons/achievements/ach_document.png": [
+  22,
+  22
+ ],
+ "assets/icons/achievements/ach_clipboard_blue.png": [
+  22,
+  23
+ ],
+ "assets/icons/achievements/ach_calendar.png": [
+  22,
+  22
+ ],
+ "assets/icons/achievements/ach_star.png": [
+  30,
+  31
+ ],
+ "assets/icons/achievements/ach_clipboard_purple.png": [
+  88,
+  88
+ ],
+ "assets/icons/achievements/ach_green_check.png": [
+  22,
+  22
+ ],
+ "assets/characters/fox_reading_sitting.png": [
+  175,
+  189
+ ],
+ "assets/icons/ach_hourglass.png": [
+  78,
+  78
+ ],
+ "assets/icons/ach_red_x.png": [
+  22,
+  23
+ ],
+ "assets/Assignement/Glossy Cartoon Wooden Signboard with Green Leaves.png": [
+  252,
+  85
+ ],
+ "assets/signs/live_sign.png": [
+  440,
+  112
+ ],
+ "assets/characters/fox_laptop.png": [
+  260,
+  274
+ ],
+ "assets/icons/live/live_mode_join.png": [
+  84,
+  84
+ ],
+ "assets/icons/live/live_mode_upcoming.png": [
+  84,
+  84
+ ],
+ "assets/icons/live/live_mode_myclasses.png": [
+  84,
+  84
+ ],
+ "assets/icons/live/live_mode_recordings.png": [
+  84,
+  84
+ ],
+ "assets/icons/live/badge_maths_pi.png": [
+  52,
+  52
+ ],
+ "assets/icons/live/badge_english_book.png": [
+  52,
+  53
+ ],
+ "assets/icons/live/badge_science_flask.png": [
+  52,
+  53
+ ],
+ "assets/characters/teacher_512.png": [
+  173,
+  173
+ ],
+ "assets/icons/live/ctrl_cam.png": [
+  28,
+  28
+ ],
+ "assets/icons/live/ctrl_mic_muted.png": [
+  28,
+  28
+ ],
+ "assets/characters/fox_headphones.png": [
+  96,
+  101
+ ],
+ "assets/illustrations/live_student_arjun.png": [
+  64,
+  64
+ ],
+ "assets/illustrations/live_student_hasmitha.png": [
+  64,
+  64
+ ],
+ "assets/illustrations/live_student_rohit.png": [
+  64,
+  64
+ ],
+ "assets/icons/live/ctrl_screenshare.png": [
+  22,
+  22
+ ],
+ "assets/icons/live/ctrl_hand.png": [
+  22,
+  22
+ ],
+ "assets/icons/live/ctrl_chat.png": [
+  22,
+  22
+ ],
+ "assets/icons/live/ctrl_more.png": [
+  22,
+  22
+ ],
+ "assets/icons/ach_clipboard_blue.png": [
+  48,
+  48
+ ],
+ "assets/icons/ach_document.png": [
+  88,
+  84
+ ],
+ "assets/characters/fox_live_celebrating.png": [
+  105,
+  136
+ ],
+ "assets/icons/live/doc_pdf.png": [
+  26,
+  26
+ ],
+ "assets/icons/live/doc_ppt.png": [
+  26,
+  26
+ ],
+ "assets/icons/live/doc_doc.png": [
+  26,
+  26
+ ],
+ "assets/signs/progress_sign.png": [
+  440,
+  112
+ ],
+ "assets/illustrations/trophy_quiz_completed.png": [
+  138,
+  75
+ ],
+ "assets/signs/achievements_sign.png": [
+  440,
+  113
+ ],
+ "assets/achievements/icons/mode_badges.png": [
+  83,
+  84
+ ],
+ "assets/achievements/icons/mode_points.png": [
+  104,
+  84
+ ],
+ "assets/achievements/icons/mode_certificates.png": [
+  65,
+  85
+ ],
+ "assets/achievements/icons/mode_leaderboard.png": [
+  100,
+  85
+ ],
+ "assets/achievements/icons/icon_star.png": [
+  30,
+  30
+ ],
+ "assets/achievements/icons/cat_learning.png": [
+  76,
+  76
+ ],
+ "assets/achievements/icons/cat_quiz.png": [
+  76,
+  76
+ ],
+ "assets/achievements/icons/cat_assignment.png": [
+  76,
+  76
+ ],
+ "assets/achievements/icons/cat_live.png": [
+  76,
+  76
+ ],
+ "assets/achievements/icons/cat_streak.png": [
+  76,
+  76
+ ],
+ "assets/achievements/ach_circle_check.png": [
+  30,
+  30
+ ],
+ "assets/achievements/ach_padlock_silver.png": [
+  30,
+  30
+ ],
+ "assets/achievements/icons/badge_quick_learner.png": [
+  92,
+  93
+ ],
+ "assets/achievements/icons/badge_quiz_master.png": [
+  92,
+  93
+ ],
+ "assets/achievements/icons/badge_task_completer.png": [
+  92,
+  93
+ ],
+ "assets/achievements/icons/badge_class_star.png": [
+  92,
+  93
+ ],
+ "assets/achievements/icons/badge_streak_locked.png": [
+  92,
+  92
+ ],
+ "assets/achievements/icons/badge_expert_locked.png": [
+  92,
+  92
+ ],
+ "assets/achievements/icons/badge_performer_locked.png": [
+  92,
+  92
+ ],
+ "assets/achievements/icons/badge_legend_locked.png": [
+  92,
+  92
+ ],
+ "assets/achievements/icons/hero_quick_learner.png": [
+  300,
+  360
+ ],
+ "assets/achievements/icons/pill_earned.png": [
+  161,
+  55
+ ],
+ "assets/achievements/icons/level5_shield.png": [
+  300,
+  275
+ ],
+ "assets/achievements/icons/points_star.png": [
+  64,
+  64
+ ],
+ "assets/achievements/icons/node_done_check.png": [
+  56,
+  56
+ ],
+ "assets/achievements/icons/node_current_star.png": [
+  66,
+  66
+ ],
+ "assets/achievements/icons/node_locked.png": [
+  56,
+  56
+ ],
+ "assets/achievements/icons/sparkle_star.png": [
+  42,
+  40
+ ],
+ "assets/achievements/icons/certificate_hero.png": [
+  269,
+  313
+ ],
+ "assets/achievements/icons/cert_list_icon.png": [
+  52,
+  53
+ ],
+ "assets/achievements/icons/icon_view.png": [
+  26,
+  18
+ ],
+ "assets/achievements/icons/icon_download.png": [
+  44,
+  45
+ ],
+ "assets/icons/achievements/medal_rank_1.png": [
+  38,
+  38
+ ],
+ "assets/icons/achievements/avatar_arjun.png": [
+  42,
+  42
+ ],
+ "assets/icons/achievements/medal_rank_2.png": [
+  38,
+  38
+ ],
+ "assets/icons/achievements/avatar_hasmitha.png": [
+  42,
+  42
+ ],
+ "assets/icons/achievements/medal_rank_3.png": [
+  38,
+  39
+ ],
+ "assets/icons/achievements/avatar_divya.png": [
+  42,
+  42
+ ],
+ "assets/icons/achievements/avatar_rohit.png": [
+  42,
+  42
+ ],
+ "assets/achievements/icons/milestone_check.png": [
+  56,
+  56
+ ],
+ "assets/achievements/icons/milestone_star.png": [
+  66,
+  66
+ ],
+ "assets/icons/achievements/ach_gift_box_purple.png": [
+  130,
+  141
+ ],
+ "assets/achievements/icons/summary_badges.png": [
+  64,
+  64
+ ],
+ "assets/achievements/icons/summary_certificates.png": [
+  64,
+  64
+ ],
+ "assets/achievements/icons/summary_level_shield.png": [
+  64,
+  64
+ ],
+ "assets/signs/ai_buddy_sign.png": [
+  440,
+  112
+ ],
+ "assets/characters/ai_robot_reading.png": [
+  260,
+  307
+ ],
+ "assets/icons/ai_buddy/icon_ask_doubt.png": [
+  90,
+  85
+ ],
+ "assets/icons/ai_buddy/icon_explain_concept.png": [
+  94,
+  85
+ ],
+ "assets/icons/ai_buddy/icon_practice_questions.png": [
+  80,
+  84
+ ],
+ "assets/icons/ai_buddy/icon_study_plan.png": [
+  95,
+  84
+ ],
+ "assets/characters/ai_robot_pointing.png": [
+  200,
+  219
+ ],
+ "assets/icons/ai_buddy/icon_summarize_notes.png": [
+  52,
+  52
+ ],
+ "assets/icons/ai_buddy/icon_examples.png": [
+  52,
+  52
+ ],
+ "assets/characters/ai_robot_avatar.png": [
+  46,
+  46
+ ],
+ "assets/illustrations/ai_visual_rain_cycle.png": [
+  472,
+  180
+ ],
+ "assets/icons/ai_buddy/icon_speaker_audio.png": [
+  16,
+  16
+ ],
+ "assets/icons/ai_buddy/btn_chat_send_pill.png": [
+  36,
+  36
+ ],
+ "assets/illustrations/ai_sun.png": [
+  42,
+  42
+ ],
+ "assets/illustrations/ai_water_drop.png": [
+  42,
+  42
+ ],
+ "assets/illustrations/ai_leaf.png": [
+  50,
+  50
+ ],
+ "assets/illustrations/ai_plant_food.png": [
+  42,
+  42
+ ],
+ "assets/icons/ai_buddy/icon_calculator.png": [
+  24,
+  24
+ ],
+ "assets/characters/ai_robot_thumbs_up.png": [
+  200,
+  224
+ ],
+ "assets/icons/ai_buddy/icon_check_green.png": [
+  24,
+  24
+ ],
+ "assets/icons/ai_buddy/icon_download.png": [
+  16,
+  16
+ ],
+ "assets/icons/ai_buddy/icon_bookmark.png": [
+  16,
+  16
+ ],
+ "assets/icons/ai_buddy/icon_calendar.png": [
+  32,
+  32
+ ],
+ "assets/icons/ai_buddy/icon_trophy.png": [
+  28,
+  28
+ ],
+ "assets/icons/ai_buddy/icon_trash_red.png": [
+  32,
+  32
+ ],
+ "assets/icons/ai_buddy/icon_bubble_purple.png": [
+  28,
+  28
+ ],
+ "assets/icons/ai_buddy/icon_bubble_green.png": [
+  28,
+  28
+ ],
+ "assets/icons/ai_buddy/icon_barchart.png": [
+  32,
+  32
+ ],
+ "assets/illustrations/ai_gauge_85.png": [
+  140,
+  140
+ ],
+ "assets/achievements/icons/icon_calendar.png": [
+  30,
+  30
+ ],
+ "assets/achievements/icons/badge_quiz_master_lg.png": [
+  230,
+  260
+ ],
+ "assets/achievements/icons/badge_task_completer_lg.png": [
+  230,
+  260
+ ],
+ "assets/achievements/icons/badge_class_star_lg.png": [
+  230,
+  255
+ ],
+ "assets/achievements/icons/badge_streak_locked_lg.png": [
+  230,
+  266
+ ],
+ "assets/achievements/icons/badge_expert_locked_lg.png": [
+  230,
+  249
+ ],
+ "assets/achievements/icons/badge_performer_locked_lg.png": [
+  230,
+  216
+ ],
+ "assets/achievements/icons/badge_legend_locked_lg.png": [
+  230,
+  197
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  // Browser application scripts: src/app/*.ts -> js/*.js (classic <script> files sharing globals,
+  // loaded in the order listed in index.html / scorm-player.html). catalog.js and scorm.js also
+  // export through CommonJS so the Node tests can require() them.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "rootDir": "src/app",
+    "outDir": "js"
+  },
+  "include": ["src/app/**/*.ts", "src/types/**/*.d.ts"]
+}

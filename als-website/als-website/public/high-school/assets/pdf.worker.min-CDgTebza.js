@@ -1,0 +1,1 @@
+var e=`/high-school/assets/pdf.worker.min-yatZIOMy.mjs`;export{e as default};

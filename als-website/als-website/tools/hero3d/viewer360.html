@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ALS Hero – interactive 360° viewer (preview tool)</title>
+<style>
+  html, body { margin: 0; height: 100%; color: #eaf4ff; font: 14px system-ui, sans-serif; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 40%, #2a2f38 0%, #14171c 60%, #0b0d10 100%); }
+  canvas { display: block; touch-action: none; }
+  .bar { position: fixed; left: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .top { top: 12px; } .bottom { bottom: 12px; }
+  .bar span { opacity: .6; margin: 0 4px 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  button { background: #1d2733; color: #eaf4ff; border: 1px solid #34465a; border-radius: 999px; padding: 6px 12px; cursor: pointer; font: inherit; }
+  button:hover { border-color: #f59a23; }
+  button.on { background: #f59a23; color: #10141a; border-color: #f59a23; }
+  .info { position: fixed; right: 12px; bottom: 12px; opacity: .7; font-size: 12px; text-align: right; }
+  @media (max-width: 1100px) { .info { display: none; } }
+</style>
+</head>
+<body>
+<div class="bar top" id="clips"><span>Animation</span></div>
+<div class="bar bottom">
+  <span>View</span>
+  <button id="auto" class="on">Auto-rotate</button>
+  <button id="fly">Fly mode</button>
+  <button data-view="0">Front</button><button data-view="90">Right</button><button data-view="180">Back</button>
+  <button data-view="-90">Left</button><button data-view="top">Top</button><button data-view="below">Below</button>
+</div>
+<div class="info" id="info">Loading model…</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+
+const params = new URLSearchParams(location.search);
+const file = (params.get('file') || 'als-hero.v4.glb').replace(/[^\w.-]/g, '');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: params.has('shot') });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.75;
+const key = new THREE.DirectionalLight('#fff1dc', 2.0);
+key.position.set(2.5, 4, 3); key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+Object.assign(key.shadow.camera, { left: -1.5, right: 1.5, top: 1.5, bottom: -1.5, near: 0.5, far: 12 });
+scene.add(key);
+const rim = new THREE.DirectionalLight('#9cc8ff', 1.2); rim.position.set(-3, 2, -3); scene.add(rim);
+
+const floor = new THREE.Mesh(new THREE.CircleGeometry(1.4, 64), new THREE.ShadowMaterial({ opacity: 0.35 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.05, 50);
+const TARGET = new THREE.Vector3(0, 0.5, 0);
+camera.position.set(0.9, 0.75, 2.6);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(TARGET);
+controls.enableDamping = true;
+controls.autoRotate = !params.has('still');
+controls.autoRotateSpeed = 1.6;
+controls.minDistance = 0.8; controls.maxDistance = 6;
+
+// pivot: the character's own attitude (upright for posing, horizontal in fly mode)
+const pivot = new THREE.Group();
+scene.add(pivot);
+
+const draco = new DRACOLoader().setDecoderPath('/node_modules/three/examples/jsm/libs/draco/gltf/');
+const loader = new GLTFLoader().setDRACOLoader(draco);
+let mixer, actions = {}, current, flying = false, heroRef = null;
+const info = document.getElementById('info');
+
+loader.load('/tools/hero3d/out/' + file, (gltf) => {
+  const hero = gltf.scene;
+  let bones = 0, tris = 0;
+  hero.traverse((o) => {
+    if (o.isBone) bones++;
+    if (o.isMesh) {
+      o.castShadow = true;
+      tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+    }
+  });
+  pivot.add(hero);
+  heroRef = hero;
+  mixer = new THREE.AnimationMixer(hero);
+  const bar = document.getElementById('clips');
+  for (const clip of gltf.animations) {
+    actions[clip.name] = mixer.clipAction(clip);
+    const b = document.createElement('button');
+    b.textContent = clip.name; b.dataset.clip = clip.name;
+    b.onclick = () => { if (flying && !/Flight|Bank|Climb|Dive/.test(clip.name)) setFly(false); play(clip.name); };
+    bar.appendChild(b);
+  }
+  play(params.get('clip') || 'Hover');
+  if (params.has('fly')) setFly(true);
+  info.textContent = `${file} · ${gltf.animations.length} clips · ${bones} bones · ${Math.round(tris).toLocaleString()} triangles\ndrag to orbit · scroll to zoom`;
+  const avg = {};
+  hero.traverse((o) => { if (o.isMesh && o.geometry.attributes.color) { const c = o.geometry.attributes.color, s = [0, 0, 0]; for (let i = 0; i < c.count; i++) { s[0] += c.getX(i); s[1] += c.getY(i); s[2] += c.getZ(i); } avg[o.material.name] = s.map((v) => +(v / c.count).toFixed(3)); } });
+  window.__hero = { clips: gltf.animations.map((c) => c.name), bones, tris: Math.round(tris), vcolAvg: avg, ready: true };
+}, undefined, (e) => { info.textContent = 'Load failed: ' + (e.message || e); window.__hero = { error: String(e.message || e) }; });
+
+function play(name) {
+  const next = actions[name];
+  if (!next) return;
+  const once = /Takeoff|Land/.test(name);
+  next.reset().setLoop(once ? THREE.LoopPingPong : THREE.LoopRepeat).play();
+  if (current && current !== next) current.crossFadeTo(next, 0.35, false);
+  current = next;
+  document.querySelectorAll('#clips button').forEach((b) => b.classList.toggle('on', b.dataset.clip === name));
+}
+
+// fly mode: Superman attitude (belly down, head first) on a looping, banking circuit
+function setFly(on) {
+  flying = on;
+  document.getElementById('fly').classList.toggle('on', on);
+  floor.visible = !on;
+  if (on) {
+    play('Flight');
+    pivot.position.set(0, 0.6, 0);               // rotate about the body's middle, not the feet
+    if (heroRef) heroRef.position.y = -0.48;
+    camera.position.set(2.2, 1.0, 1.4);
+  } else {
+    pivot.rotation.set(0, 0, 0); pivot.position.set(0, 0, 0);
+    if (heroRef) heroRef.position.y = 0;
+    play('Hover');
+  }
+  controls.target.set(0, on ? 0.6 : TARGET.y, 0);
+}
+document.getElementById('fly').onclick = () => setFly(!flying);
+if (!controls.autoRotate) document.getElementById('auto').classList.remove('on');
+document.getElementById('auto').onclick = (e) => {
+  controls.autoRotate = !controls.autoRotate;
+  e.currentTarget.classList.toggle('on', controls.autoRotate);
+};
+function setView(v) {
+  const r = camera.position.distanceTo(controls.target);
+  let dir;
+  if (v === 'top') dir = new THREE.Vector3(0, 1, 0.25);
+  else if (v === 'below') dir = new THREE.Vector3(0, -0.8, 0.5);
+  else { const a = THREE.MathUtils.degToRad(+v); dir = new THREE.Vector3(Math.sin(a), 0.12, Math.cos(a)); }
+  camera.position.copy(controls.target).addScaledVector(dir.normalize(), r);
+  controls.autoRotate = false; document.getElementById('auto').classList.remove('on');
+}
+document.querySelectorAll('[data-view]').forEach((b) => { b.onclick = () => setView(b.dataset.view); });
+if (params.get('view')) setView(params.get('view'));
+
+const timer = new THREE.Timer(); timer.connect(document);
+let t = 0;
+renderer.setAnimationLoop(() => {
+  timer.update(); const dt = Math.min(timer.getDelta(), 0.05);
+  t += dt;
+  mixer?.update(dt);
+  if (flying) {
+    // Superman attitude: +90° about X lays the body flat, head first, belly down;
+    // the Y term then rolls it about its own head-to-toe axis (a gentle bank)
+    pivot.position.y = 0.6 + Math.sin(t * 1.3) * 0.05;
+    pivot.rotation.set(Math.PI / 2 - 0.1 + Math.sin(t * 0.9) * 0.06, Math.sin(t * 0.6) * 0.35, 0);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+});
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+</script>
+</body>
+</html>

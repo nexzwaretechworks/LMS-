@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Login — Athena Learning Solutions</title>
+  <meta name="description" content="Sign in to your ALS LMS portal: Teachers, Students and Parents." />
+  <meta name="theme-color" content="#17324D" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="/brand/favicon.png" />
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+</head>
+<body class="lg">
+  <a class="skip" href="#lg-main">Skip to content</a>
+  <div class="stage" aria-hidden="true">
+    <div class="poster"><div class="poster-stars"></div></div>
+    <div class="lg-orbit o1"></div><div class="lg-orbit o2"></div>
+  </div>
+
+  <header class="nav is-scrolled">
+    <a class="brand" href="/" aria-label="Athena Learning Solutions, main website">
+      <picture><source srcset="/brand/als-logo.webp" type="image/webp" /><img src="/brand/als-logo.png" alt="ALS logo" width="44" height="43" /></picture>
+      <span class="brand-text"><strong>Athena</strong> Learning Solutions</span>
+    </a>
+    <div class="nav-actions"><a class="btn btn-ghost lg-back" href="/"><span class="lg-back-ico" data-icon="back"></span>Back to Main Website</a></div>
+  </header>
+
+  <main id="lg-main" class="lg-main">
+    <section class="panel-glass lg-card" aria-labelledby="lg-title">
+      <div class="lg-side" aria-hidden="true">
+        <picture class="lg-mascot"><source srcset="/brand/als-mascot.webp" type="image/webp" /><img src="/brand/als-mascot.png" alt="" width="766" height="899" /></picture>
+        <p class="lg-side-title">Athena Learning Solutions</p>
+        <ul class="lg-roles"><li>Teachers</li><li>Students</li><li>Parents</li></ul>
+      </div>
+
+      <div class="lg-body">
+        <h1 id="lg-title">Welcome to ALS&nbsp;LMS</h1>
+        <p class="lg-sub">Sign in to access your portal.</p>
+
+        <!-- Front end only: the form sends nothing anywhere (no action, and the fields have no name). -->
+        <form class="lg-form" id="lg-form" novalidate autocomplete="on">
+          <div class="lg-field">
+            <label for="lg-id">Email ID / Unique Code</label>
+            <div class="lg-input">
+              <span class="lg-ico" data-icon="user" aria-hidden="true"></span>
+              <input id="lg-id" type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" required
+                placeholder="Enter your email ID or unique code" aria-describedby="lg-id-err" />
+            </div>
+            <p class="lg-err" id="lg-id-err" hidden>Please enter your email ID or unique code.</p>
+          </div>
+
+          <div class="lg-field">
+            <div class="lg-label-row">
+              <label for="lg-pw">Password</label>
+              <a class="lg-forgot" href="#" data-forgot>Forgot password?</a>
+            </div>
+            <div class="lg-input">
+              <span class="lg-ico" data-icon="lock" aria-hidden="true"></span>
+              <input id="lg-pw" type="password" autocomplete="current-password" required
+                placeholder="Enter your password" aria-describedby="lg-pw-err lg-caps" />
+              <button class="lg-eye" type="button" aria-controls="lg-pw" aria-pressed="false" aria-label="Show password" data-icon="eye"></button>
+            </div>
+            <p class="lg-caps" id="lg-caps" hidden>Caps Lock is on.</p>
+            <p class="lg-err" id="lg-pw-err" hidden>Please enter your password.</p>
+          </div>
+
+          <button class="btn btn-primary lg-submit" type="submit">Login <span class="btn-ico" data-icon="arrow"></span></button>
+          <p class="lg-status" id="lg-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <a class="lg-home" href="/"><span class="lg-back-ico" data-icon="back"></span>Back to Main Website</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lg-foot">
+    <span>© <span id="year">2026</span> Athena Learning Solutions. All rights reserved.</span>
+    <span>Powered by ISR Ventures</span>
+  </footer>
+  <script type="module" src="/src/login.js"></script>
+</body>
+</html>

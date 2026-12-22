@@ -1,0 +1,32 @@
+{
+  "name": "ALS · Athena Learning",
+  "short_name": "ALS Learning",
+  "description": "ALS student portal: lessons, quizzes, assignments, live classes and Ask Lumi.",
+  "start_url": "/primary/",
+  "scope": "/primary/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#48bb1b",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/primary/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/primary/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/primary/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  // Type-checks the tests and tool configs. The app itself: apps/web/tsconfig.json.
+  // `npm run typecheck` runs both.
+  "extends": "./apps/web/tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "types": ["node", "vitest/globals", "@testing-library/jest-dom"],
+    "paths": {
+      "@/*": ["apps/web/src/*"],
+      "@primary/*": ["apps/web/src/modules/student/primary/*"],
+      "@als/api-client": ["packages/api-client/src/index.ts"],
+      "@als/shared-types": ["packages/shared-types/src/index.ts"]
+    }
+  },
+  "include": ["tests", "playwright.config.ts", "vitest.config.ts", "apps/web/src/vite-env.d.ts"]
+}

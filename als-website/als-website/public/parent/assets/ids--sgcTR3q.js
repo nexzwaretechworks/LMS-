@@ -1,0 +1,1 @@
+function d(t,a,c=4){const r=new RegExp(`^${t.replace(/[-]/g,"\\-")}(\\d+)$`),S=a.reduce((e,s)=>{const n=r.exec(s);return n?Math.max(e,Number(n[1])):e},0);return`${t}${String(S+1).padStart(c,"0")}`}const o=/^ALS-SCH-\d{4}$/,$=/^ALS-SCH-\d{4}-S\d{3}$/;export{o as S,$ as a,d as n};

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ALS Hero 3D – model viewer (development tool)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b1c2e; color: #eaf4ff; font: 14px system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; }
+  .ui { position: fixed; left: 12px; top: 12px; display: flex; flex-wrap: wrap; gap: 6px; max-width: 70vw; }
+  .ui button { background: #17324d; color: #eaf4ff; border: 1px solid #2c5a86; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .ui button.on { background: #f59a23; color: #0b1c2e; border-color: #f59a23; }
+  .info { position: fixed; left: 12px; bottom: 12px; opacity: .8; }
+</style>
+</head>
+<body>
+<div class="ui" id="ui"></div>
+<div class="info" id="info">Loading model…</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.05, 50);
+camera.position.set(0.9, 0.7, 2.4);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.5, 0);
+controls.enableDamping = true;
+// same light rig as the website's universe scene
+scene.add(new THREE.HemisphereLight('#EAF4FF', '#17324D', 1.1));
+const key = new THREE.DirectionalLight('#ffd9a8', 2.2); key.position.set(8, 10, 6); scene.add(key);
+const rim = new THREE.DirectionalLight('#5AB0FF', 1.6); rim.position.set(-9, 3, -8); scene.add(rim);
+
+const draco = new DRACOLoader().setDecoderPath('/node_modules/three/examples/jsm/libs/draco/gltf/');
+const loader = new GLTFLoader().setDRACOLoader(draco);
+const params = new URLSearchParams(location.search);
+let mixer, actions = {}, current;
+loader.load('/tools/hero3d/out/' + (params.get('file') || 'als-hero.glb').replace(/[^\w.-]/g, ''), (gltf) => {
+  const hero = gltf.scene;
+  scene.add(hero);
+  mixer = new THREE.AnimationMixer(hero);
+  let bones = 0, tris = 0;
+  hero.traverse((o) => { if (o.isBone) bones++; if (o.isMesh) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });
+  const ui = document.getElementById('ui');
+  for (const clip of gltf.animations) {
+    actions[clip.name] = mixer.clipAction(clip);
+    const b = document.createElement('button');
+    b.textContent = clip.name;
+    b.onclick = () => play(clip.name);
+    ui.appendChild(b);
+  }
+  play(params.get('clip') || 'Hover');
+  document.getElementById('info').textContent = `${gltf.animations.length} clips · ${bones} bones · ${Math.round(tris)} triangles · drag to orbit, scroll to zoom`;
+  window.__hero = { clips: gltf.animations.map((c) => c.name), bones, tris: Math.round(tris), ready: true };
+}, undefined, (e) => { document.getElementById('info').textContent = 'Load failed: ' + e.message; window.__hero = { error: String(e) }; });
+
+function play(name) {
+  const next = actions[name];
+  if (!next) return;
+  next.reset().setLoop(/Takeoff|Land/.test(name) ? THREE.LoopPingPong : THREE.LoopRepeat).play();
+  if (current && current !== next) current.crossFadeTo(next, 0.35, false);
+  current = next;
+  document.querySelectorAll('#ui button').forEach((b) => b.classList.toggle('on', b.textContent === name));
+}
+if (params.get('az')) { // fixed angle for automated screenshots
+  const a = THREE.MathUtils.degToRad(+params.get('az')), r = 2.4;
+  camera.position.set(Math.sin(a) * r, 0.7, Math.cos(a) * r);
+}
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = clock.getDelta();
+  mixer?.update(dt);
+  controls.update();
+  renderer.render(scene, camera);
+});
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  // SCORM preview service worker: src/sw/scorm-sw.ts -> ./scorm-sw.js.
+  // It must be served from the site root so it may control ./scorm-content/.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "WebWorker"],
+    "rootDir": "src/sw",
+    "outDir": "."
+  },
+  "include": ["src/sw/**/*.ts"],
+  "exclude": []
+}

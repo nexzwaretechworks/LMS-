@@ -1,0 +1,4 @@
+/* Applied only while Playwright takes visual-regression screenshots. */
+[data-mock-panel] { display: none !important; }
+/* Blinking caret / live clocks / toasts would make every run differ. */
+.als-toaster, [role='timer'] { visibility: hidden !important; }

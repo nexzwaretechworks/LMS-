@@ -1,0 +1,1 @@
+import{aE as p,r as l}from"./index-GnmgKg2O.js";function P(e,s){const[o,a]=p(),c=o.get(e)??s,u=l.useCallback(r=>{a(n=>{const t=new URLSearchParams(n);return!r||r===s?t.delete(e):t.set(e,r),t},{replace:!1})},[e,s,a]);return[c,u]}export{P as u};

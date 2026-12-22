@@ -1,0 +1,1 @@
+import{a4 as e}from"./index-GnmgKg2O.js";const o={completed:"success",in_progress:"info",quiz_pending:"warning",not_started:"neutral"},p={get:s=>e.get(`/students/${s}/progress`),chapter:(s,t,r)=>e.get(`/students/${s}/progress/${t}/${r}`)};export{o as C,p};

@@ -1,0 +1,1 @@
+import{j as t}from"./index-GnmgKg2O.js";import{S as e}from"./StatusChip-DxVjugVP.js";const a={overdue:"error",due:"warning",submitted:"info",awaiting_release:"warning",graded:"success",published:"success",upcoming:"neutral"};function u({work:s}){return t.jsx(e,{tone:a[s.status],children:s.statusLabel})}const n=s=>s.status==="published"||s.status==="graded";export{u as W,n as i};

@@ -1,0 +1,2 @@
+import{a as e,r as t}from"./format-Cqo83rny.js";var n={upcoming:{label:`Upcoming`,tone:`is-grey`},open:{label:`Open now`,tone:`is-green`},in_progress:{label:`In progress`,tone:`is-orange`},submitted:{label:`Submitted`,tone:`is-grey`},result_published:{label:`Result ready`,tone:`is-green`},missed:{label:`Missed`,tone:`is-red`}},r=n=>`${t(n)}, ${e(n)}`;function i(e,t){let n=`als-exam-submit-${e}`;try{let e=sessionStorage.getItem(n);if(e)return e;let r=t();return sessionStorage.setItem(n,r),r}catch{return t()}}export{i as n,r,n as t};
+//# sourceMappingURL=common-uZIY_OWv.js.map
